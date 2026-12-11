@@ -1,0 +1,84 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0f4f8;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.hold-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.hold-btn {
+  position: relative;
+  width: 220px;
+  height: 64px;
+  border: none;
+  border-radius: 50px;
+  background: #e8eef6;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow:
+    8px 8px 20px rgba(163, 177, 198, 0.4),
+    -8px -8px 20px rgba(255, 255, 255, 0.95);
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.hold-btn:active {
+  transform: scale(0.97);
+}
+
+.progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  border-radius: 50px;
+  transition: width 0.05s linear;
+}
+
+.btn-text {
+  position: relative;
+  z-index: 2;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  transition: color 0.3s ease;
+}
+
+.hold-btn.holding .btn-text,
+.hold-btn.done .btn-text {
+  color: white;
+}
+
+.hold-btn.done {
+  box-shadow:
+    0 8px 24px rgba(56, 189, 248, 0.4),
+    -4px -4px 12px rgba(255, 255, 255, 0.8);
+}
+
+.status {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.5px;
+  transition: 0.3s ease;
+}
+
+.status.success {
+  color: #0ea5e9;
+}
